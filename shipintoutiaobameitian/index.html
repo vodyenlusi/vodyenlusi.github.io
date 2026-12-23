@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>视频头条_短视频热点头条榜_视频头条资讯平台</title>
+<meta name="description" content="视频头条是聚焦短视频热点、直播动态与影视资讯的视频头条聚合平台，每日更新热点榜单、主播故事和视频创作观察。">
+<meta name="keywords" content="视频头条,短视频热点,视频资讯,直播动态,短视频榜单">
+<meta property="og:title" content="视频头条_短视频热点头条榜_视频头条资讯平台">
+<meta property="og:description" content="视频头条聚合短视频热点、直播动态与影视资讯，每日更新热点榜单与创作观察。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f2a4a">
+<link rel="canonical" href="https://example.com/video-toutiao/">
+<style>
+:root{
+  --brand:#0f2a4a;
+  --brand-2:#1b4f8a;
+  --accent:#e8483f;
+  --accent-2:#ff8a5b;
+  --ink:#182230;
+  --ink-soft:#4a586b;
+  --line:#dde5ef;
+  --bg:#f5f8fc;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(15,42,74,.10);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:80px;}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:inherit;text-decoration:none;}
+button{font:inherit;cursor:pointer;}
+.container{width:min(1180px,92vw);margin:0 auto;}
+.skip-link{
+  position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;
+  padding:.6rem 1rem;z-index:999;border-radius:0 0 8px 0;
+}
+.skip-link:focus{left:0;}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:200;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;gap:1rem;
+  justify-content:space-between;padding:.7rem 0;
+}
+.logo{
+  font-size:1.4rem;font-weight:800;letter-spacing:.02em;
+  color:var(--brand);display:flex;align-items:center;gap:.5rem;white-space:nowrap;
+}
+.logo .dot{
+  width:.7rem;height:.7rem;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,var(--accent-2),var(--accent));
+  display:inline-block;box-shadow:0 0 0 4px rgba(232,72,63,.14);
+}
+.main-nav ul{
+  display:flex;gap:.2rem;list-style:none;margin:0;padding:0;
+}
+.main-nav a{
+  display:block;padding:.5rem .85rem;border-radius:10px;
+  color:var(--ink-soft);font-weight:600;font-size:.96rem;
+  transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a:focus-visible{
+  background:#edf3fb;color:var(--brand);outline:none;
+}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:none;
+  padding:.5rem .85rem;border-radius:10px;font-weight:700;
+}
+.header-actions{display:flex;align-items:center;gap:.6rem;}
+.search-box{
+  display:flex;align-items:center;gap:.3rem;background:#eef3fa;
+  border:1px solid var(--line);border-radius:999px;padding:.28rem .3rem .28rem .85rem;
+}
+.search-box input{
+  border:none;background:transparent;outline:none;width:9.5rem;
+  font-size:.9rem;color:var(--ink);
+}
+.search-box button{
+  background:var(--accent);color:#fff;border:none;border-radius:999px;
+  padding:.35rem .85rem;font-size:.85rem;font-weight:700;
+  transition:transform .15s,background .2s;
+}
+.search-box button:hover{background:#cf3b33;transform:translateY(-1px);}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#0f2a4a 0%,#1b4f8a 55%,#2d6fbd 100%);
+  color:#fff;padding:3.4rem 0 3rem;
+}
+.hero::after{
+  content:"";position:absolute;right:-8vw;top:-12vw;
+  width:34vw;height:34vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,138,91,.35),transparent 65%);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;
+  position:relative;z-index:1;
+}
+.hero h1{
+  font-size:clamp(1.8rem,3.4vw,2.9rem);line-height:1.28;margin:0 0 1rem;
+  letter-spacing:.01em;
+}
+.hero h1 em{
+  font-style:normal;color:#ffd9c9;border-bottom:3px solid var(--accent-2);padding-bottom:.1em;
+}
+.hero p{color:#d6e4f5;margin:0 0 1.6rem;font-size:1.03rem;max-width:44rem;}
+.hero-btns{display:flex;flex-wrap:wrap;gap:.75rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.7rem 1.4rem;border-radius:999px;font-weight:700;font-size:.98rem;
+  border:1px solid transparent;transition:transform .18s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 22px rgba(232,72,63,.35);}
+.btn-primary:hover{background:#d33b33;transform:translateY(-2px);}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff;}
+.btn-ghost:hover{background:rgba(255,255,255,.14);transform:translateY(-2px);}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;
+}
+.stat{
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.2);
+  border-radius:14px;padding:1rem 1.1rem;backdrop-filter:blur(6px);
+}
+.stat b{display:block;font-size:1.55rem;line-height:1.3;color:#fff;}
+.stat span{font-size:.85rem;color:#c8dcf3;}
+
+/* Sections */
+section{padding:3.2rem 0;}
+.section-head{margin-bottom:1.8rem;}
+.section-head h2{
+  font-size:clamp(1.35rem,2.3vw,1.85rem);margin:0 0 .5rem;color:var(--brand);
+  display:flex;align-items:center;gap:.6rem;
+}
+.section-head h2::before{
+  content:"";width:.32rem;height:1.35em;border-radius:4px;background:var(--accent);
+  display:inline-block;
+}
+.section-head p{margin:0;color:var(--ink-soft);font-size:.97rem;max-width:52rem;}
+
+/* Filter chips */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.5rem;}
+.chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:.4rem 1rem;font-size:.88rem;font-weight:600;color:var(--ink-soft);
+  transition:all .2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand);}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand);}
+.filter-note{font-size:.86rem;color:var(--ink-soft);margin:-.7rem 0 1.2rem;min-height:1.4em;}
+
+/* News grid */
+.news-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;
+}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:0 4px 16px rgba(15,42,74,.05);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#bcd2ea;}
+.card-media{position:relative;aspect-ratio:16/9;overflow:hidden;background:#e6eef8;}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.card:hover .card-media img{transform:scale(1.06);}
+.card-tag{
+  position:absolute;left:.7rem;top:.7rem;background:rgba(15,42,74,.86);
+  color:#fff;font-size:.75rem;padding:.18rem .6rem;border-radius:999px;font-weight:700;
+}
+.card-body{padding:1.05rem 1.1rem 1.15rem;display:flex;flex-direction:column;gap:.6rem;flex:1;}
+.card-body h3{font-size:1.04rem;margin:0;line-height:1.5;color:var(--brand);}
+.card-body p{margin:0;font-size:.9rem;color:var(--ink-soft);}
+.card-meta{
+  margin-top:auto;display:flex;align-items:center;justify-content:space-between;
+  font-size:.82rem;color:#79879a;padding-top:.4rem;border-top:1px dashed var(--line);
+}
+.like-btn{
+  background:#f2f6fc;border:1px solid var(--line);border-radius:999px;
+  padding:.22rem .7rem;font-size:.8rem;color:var(--brand);font-weight:700;
+  display:inline-flex;align-items:center;gap:.3rem;transition:all .2s;
+}
+.like-btn:hover{background:#e5eefa;}
+.like-btn.liked{background:#ffe9e6;border-color:#ffc4bd;color:var(--accent);}
+
+/* Featured / rank */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:start;}
+.rank-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.7rem;}
+.rank-item{
+  display:grid;grid-template-columns:2.1rem 1fr auto;gap:.85rem;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.75rem .95rem;
+  transition:border-color .2s,box-shadow .2s,transform .2s;
+}
+.rank-item:hover{border-color:var(--brand-2);box-shadow:0 6px 18px rgba(15,42,74,.08);transform:translateX(3px);}
+.rank-num{
+  width:2.1rem;height:2.1rem;border-radius:8px;display:grid;place-items:center;
+  font-weight:800;font-size:.95rem;background:#eaf1fa;color:var(--brand);
+}
+.rank-item:nth-child(1) .rank-num{background:var(--accent);color:#fff;}
+.rank-item:nth-child(2) .rank-num{background:#ff8a5b;color:#fff;}
+.rank-item:nth-child(3) .rank-num{background:#c9a227;color:#fff;}
+.rank-title{font-weight:700;font-size:.95rem;color:var(--ink);}
+.rank-sub{font-size:.8rem;color:var(--ink-soft);}
+.rank-heat{font-size:.82rem;color:var(--accent);font-weight:700;white-space:nowrap;}
+
+/* Feature panel */
+.panel{
+  background:linear-gradient(160deg,#122f52,#1b4f8a);color:#fff;border-radius:var(--radius);
+  padding:1.6rem;box-shadow:var(--shadow);
+}
+.panel h3{margin:0 0 .8rem;font-size:1.2rem;}
+.panel p{color:#cfe0f4;font-size:.93rem;margin:0 0 1rem;}
+.panel ul{margin:0;padding-left:1.1rem;color:#dbe9f8;font-size:.9rem;display:grid;gap:.45rem;}
+.panel-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem;}
+.mini-btn{
+  border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;
+  border-radius:999px;padding:.45rem 1rem;font-size:.86rem;font-weight:700;
+  transition:background .2s,transform .18s;
+}
+.mini-btn:hover{background:rgba(255,255,255,.16);transform:translateY(-1px);}
+.mini-btn.saved{background:#fff;color:var(--brand);border-color:#fff;}
+
+/* Article blocks */
+.article-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;}
+.article-block{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.35rem 1.4rem;
+  transition:box-shadow .2s,border-color .2s;
+}
+.article-block:hover{box-shadow:var(--shadow);border-color:#bcd2ea;}
+.article-block h3{margin:0 0 .6rem;color:var(--brand);font-size:1.12rem;}
+.article-block p{margin:0 0 .75rem;font-size:.93rem;color:var(--ink-soft);}
+.article-block .tags{display:flex;flex-wrap:wrap;gap:.4rem;}
+.tag{
+  font-size:.76rem;background:#eef3fa;color:var(--brand-2);border-radius:999px;
+  padding:.16rem .65rem;font-weight:700;
+}
+
+/* Author cards */
+.author-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;}
+.author-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;text-align:center;transition:transform .2s,box-shadow .2s;
+}
+.author-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+.author-card img{
+  width:76px;height:76px;border-radius:50%;object-fit:cover;margin:0 auto .8rem;
+  border:3px solid #eaf1fa;
+}
+.author-card h3{margin:0 0 .25rem;font-size:1.05rem;color:var(--brand);}
+.author-card .role{font-size:.83rem;color:var(--accent);font-weight:700;margin-bottom:.5rem;display:block;}
+.author-card p{font-size:.88rem;color:var(--ink-soft);margin:0 0 .9rem;}
+.author-card button{
+  background:#eef3fa;border:1px solid var(--line);border-radius:999px;
+  padding:.4rem 1.1rem;font-size:.85rem;font-weight:700;color:var(--brand);
+  transition:all .2s;
+}
+.author-card button:hover{background:var(--brand);color:#fff;border-color:var(--brand);}
+
+/* FAQ */
+.faq-list{display:grid;gap:.8rem;}
+.faq-item{
+  background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:none;
+  padding:1rem 1.15rem;font-weight:700;font-size:.98rem;color:var(--brand);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q::after{
+  content:"+";font-size:1.3rem;color:var(--accent);font-weight:700;line-height:1;
+  transition:transform .25s;
+}
+.faq-item.open .faq-q::after{transform:rotate(45deg);}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .3s ease;
+  padding:0 1.15rem;color:var(--ink-soft);font-size:.92rem;
+}
+.faq-item.open .faq-a{max-height:22rem;padding:0 1.15rem 1.1rem;}
+
+/* CTA */
+.cta{
+  background:linear-gradient(120deg,#1b4f8a,#2d6fbd 60%,#e8483f 140%);
+  color:#fff;border-radius:var(--radius);padding:2.2rem;text-align:center;
+  box-shadow:var(--shadow);
+}
+.cta h2{margin:0 0 .7rem;font-size:clamp(1.3rem,2.4vw,1.8rem);color:#fff;}
+.cta p{color:#dbe9f8;margin:0 auto 1.4rem;max-width:44rem;font-size:.96rem;}
+.cta .row{display:flex;justify-content:center;flex-wrap:wrap;gap:.7rem;}
+
+/* Footer */
+.site-footer{background:#0c2138;color:#b9cbe0;padding:2.6rem 0 1.4rem;margin-top:1rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem;}
+.site-footer h4{color:#fff;margin:0 0 .8rem;font-size:1rem;}
+.site-footer p{font-size:.88rem;margin:0 0 .7rem;color:#a9bdd4;}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;font-size:.88rem;}
+.site-footer a:hover{color:#fff;text-decoration:underline;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1rem;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;font-size:.82rem;color:#8ea6c0;
+}
+
+/* Toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.5rem);
+  background:var(--brand);color:#fff;padding:.65rem 1.3rem;border-radius:999px;
+  font-size:.9rem;font-weight:700;box-shadow:0 10px 26px rgba(15,42,74,.3);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:500;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(10,24,40,.55);backdrop-filter:blur(3px);
+  display:none;place-items:center;z-index:600;padding:1.2rem;
+}
+.modal-mask.open{display:grid;}
+.modal{
+  background:#fff;border-radius:var(--radius);max-width:32rem;width:100%;
+  padding:1.6rem;box-shadow:0 20px 50px rgba(0,0,0,.3);position:relative;
+  animation:pop .2s ease;
+}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.modal h3{margin:0 0 .6rem;color:var(--brand);}
+.modal p{font-size:.92rem;color:var(--ink-soft);margin:0 0 .9rem;}
+.modal .close{
+  position:absolute;right:.8rem;top:.6rem;background:none;border:none;
+  font-size:1.5rem;color:var(--ink-soft);line-height:1;
+}
+.modal .close:hover{color:var(--accent);}
+.modal .profile{display:flex;gap:1rem;align-items:center;margin-bottom:1rem;}
+.modal .profile img{width:64px;height:64px;border-radius:50%;object-fit:cover;}
+
+/* Back to top */
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;font-size:1.1rem;font-weight:800;
+  box-shadow:0 8px 22px rgba(15,42,74,.3);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .2s;z-index:400;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{transform:translateY(-3px);}
+
+/* Responsive */
+@media (max-width:1024px){
+  .news-grid{grid-template-columns:repeat(2,1fr);}
+  .author-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem;}
+  .hero-stats{grid-template-columns:repeat(4,1fr);}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block;}
+  .main-nav{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    padding:.7rem 1rem 1rem;box-shadow:0 12px 24px rgba(15,42,74,.12);
+  }
+  .main-nav.open{display:block;}
+  .main-nav ul{flex-direction:column;gap:.15rem;}
+  .search-box input{width:6.5rem;}
+  .hero{padding:2.4rem 0 2rem;}
+  .hero-stats{grid-template-columns:repeat(2,1fr);}
+  .news-grid{grid-template-columns:1fr;}
+  .article-grid{grid-template-columns:1fr;}
+  .author-grid{grid-template-columns:1fr;}
+  .split{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  section{padding:2.4rem 0;}
+  .search-box{display:none;}
+  .search-box.mobile-open{display:flex;position:absolute;left:1rem;right:1rem;top:100%;margin-top:.5rem;}
+}
+@media (max-width:480px){
+  .logo{font-size:1.15rem;}
+  .hero-btns .btn{padding:.6rem 1.1rem;font-size:.9rem;}
+  .cta{padding:1.5rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;}
+}
+::selection{background:#ffd0c6;color:#18324f;}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="视频头条首页"><span class="dot" aria-hidden="true"></span>视频头条</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#hot">热点速览</a></li>
+        <li><a href="#rank">今日榜单</a></li>
+        <li><a href="#insight">深度观察</a></li>
+        <li><a href="#creator">创作者</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div class="search-box" id="searchBox">
+        <label class="skip-link" for="searchInput">搜索视频头条内容</label>
+        <input id="searchInput" type="search" placeholder="搜索热点、主播、剧集" autocomplete="off">
+        <button id="searchBtn" type="button">搜索</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <h1>视频头条：把每天最热的<em>短视频现场</em>讲清楚</h1>
+        <p>视频头条以热点追踪、榜单观察和创作解析为核心，覆盖短视频平台动态、直播间事件与影视话题讨论。我们不追逐噪音，只把真正影响内容生态的新闻线索整理成可读、可查、可讨论的视频头条日报。</p>
+        <div class="hero-btns">
+          <a class="btn btn-primary" href="#hot">查看今日热点</a>
+          <a class="btn btn-ghost" href="#insight">阅读深度观察</a>
+        </div>
+      </div>
+      <div class="hero-stats" aria-label="平台数据">
+        <div class="stat"><b>24h</b><span>热点滚动更新</span></div>
+        <div class="stat"><b>186</b><span>收录热点话题</span></div>
+        <div class="stat"><b>42</b><span>合作创作者</span></div>
+        <div class="stat"><b>7×12</b><span>编辑值守时段</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hot">
+    <div class="container">
+      <div class="section-head">
+        <h2>热点速览</h2>
+        <p>今日视频头条聚焦四条主线：短剧出海进入精品化阶段、街拍类短视频的内容合规讨论、直播间连麦形式升级、影视解说账号的版权合作新模式。点击分类标签即可筛选你关心的报道。</p>
+      </div>
+      <div class="filter-bar" id="filterBar" role="group" aria-label="按分类筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="短剧">短剧</button>
+        <button class="chip" data-filter="直播">直播</button>
+        <button class="chip" data-filter="影视">影视</button>
+        <button class="chip" data-filter="创作">创作</button>
+        <button class="chip" data-filter="平台">平台</button>
+      </div>
+      <p class="filter-note" id="filterNote" aria-live="polite">共展示 6 条视频头条报道</p>
+
+      <div class="news-grid" id="newsGrid">
+        <article class="card" data-cat="短剧">
+          <div class="card-media">
+            <img src="https://picsum.photos/seed/vtoutiao1/640/360" alt="短剧拍摄现场，剧组正在布置竖屏机位与灯光" loading="lazy" width="640" height="360">
+            <span class="card-tag">短剧</span>
+          </div>
+          <div class="card-body">
+            <h3>短剧创作进入精品化周期，单集叙事密度成关键指标</h3>
+            <p>多家短剧制作方透露，平台对完播率与剧情节奏的权重持续上升，过去靠强冲突套路的作品已难以获得稳定推荐，视频头条编辑观察到，精品化正在从口号变成可量化的制作标准。</p>
+            <div class="card-meta">
+              <span>12月3日 09:20</span>
+              <button class="like-btn" type="button" data-likes="318">赞 <span>318</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="直播">
+          <div class="card-media">
+            <img src="https://picsum.photos/seed/vtoutiao2/640/360" alt="直播间导播台与多机位切换屏幕，主播正在连麦" loading="lazy" width="640" height="360">
+            <span class="card-tag">直播</span>
+          </div>
+          <div class="card-body">
+            <h3>直播连麦玩法升级，知识类主播靠对谈留住中段流量</h3>
+            <p>相较于单人讲解，双人连麦带来的节奏变化更能拉住观众。视频头条对近两周直播样本的观察显示，连麦场次的中段留存普遍高于单人场，但对话质量要求同步提高。</p>
+            <div class="card-meta">
+              <span>12月3日 08:45</span>
+              <button class="like-btn" type="button" data-likes="264">赞 <span>264</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="影视">
+          <div class="card-media">
+            <img src="https://picsum.photos/seed/vtoutiao3/640/360" alt="影视解说剪辑台，屏幕上显示时间线轨道与字幕层" loading="lazy" width="640" height="360">
+            <span class="card-tag">影视</span>
+          </div>
+          <div class="card-body">
+            <h3>影视解说走向授权合作，二创内容开始被正式归档</h3>
+            <p>随着影视版权方与解说创作者建立素材授权通道，二创内容的边界逐渐清晰。视频头条梳理了三条常见合作路径，并对解说时长与引用比例给出了可参考的判断标准。</p>
+            <div class="card-meta">
+              <span>12月2日 21:10</span>
+              <button class="like-btn" type="button" data-likes="401">赞 <span>401</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="创作">
+          <div class="card-media">
+            <img src="https://picsum.photos/seed/vtoutiao4/640/360" alt="户外街拍摄像师手持稳定器跟拍行人，背景为城市街景" loading="lazy" width="640" height="360">
+            <span class="card-tag">创作</span>
+          </div>
+          <div class="card-body">
+            <h3>街拍类短视频的合规边界：肖像、场景与配乐三件套</h3>
+            <p>街拍题材热度不低，但争议同样集中。视频头条编辑部整理了近期讨论最多的三类风险点：可识别人物的使用范围、商业场所拍摄许可，以及背景音乐的授权说明。</p>
+            <div class="card-meta">
+              <span>12月2日 16:30</span>
+              <button class="like-btn" type="button" data-likes="187">赞 <span>187</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="平台">
+          <div class="card-media">
+            <img src="https://picsum.photos/seed/vtoutiao5/640/360" alt="数据看板展示短视频播放曲线与完播率图表" loading="lazy" width="640" height="360">
+            <span class="card-tag">平台</span>
+          </div>
+          <div class="card-body">
+            <h3>推荐机制再调整，冷启动阶段更看重互动质量而非数量</h3>
+            <p>多位中小创作者反馈，新作品在冷启动阶段的评论质量与收藏行为权重明显提升。视频头条认为，这会促使内容决策从追热点转向做可持续的话题资产。</p>
+            <div class="card-meta">
+              <span>12月2日 11:05</span>
+              <button class="like-btn" type="button" data-likes="352">赞 <span>352</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="短剧">
+          <div class="card-media">
+            <img src="https://picsum.photos/seed/vtoutiao6/640/360" alt="竖屏短剧海报墙，多部作品封面依次排列" loading="lazy" width="640" height="360">
+            <span class="card-tag">短剧</span>
+          </div>
+          <div class="card-body">
+            <h3>竖屏短剧出海，本地化字幕与配音成验收第一关</h3>
+            <p>出海作品的口碑往往先由翻译质量决定。视频头条从制作流程切入，拆解了双语台本、文化梗替换与配音情绪匹配三个环节的常见坑点，供团队排期时参考。</p>
+            <div class="card-meta">
+              <span>12月1日 19:40</span>
+              <button class="like-btn" type="button" data-likes="229">赞 <span>229</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="rank">
+    <div class="container split">
+      <div>
+        <div class="section-head">
+          <h2>今日头条榜</h2>
+          <p>榜单综合话题讨论量、内容增速与创作者参与度生成，每日两次更新，是视频头条最受关注的固定栏目之一。</p>
+        </div>
+        <ol class="rank-list">
+          <li class="rank-item">
+            <span class="rank-num">1</span>
+            <span><span class="rank-title">短剧精品化与单集节奏之争</span><br><span class="rank-sub">制作团队 / 平台规则 / 完播率</span></span>
+            <span class="rank-heat">98.6 热度</span>
+          </li>
+          <li class="rank-item">
+            <span class="rank-num">2</span>
+            <span><span class="rank-title">直播连麦如何稳住中段流量</span><br><span class="rank-sub">知识直播 / 对谈形式 / 互动质量</span></span>
+            <span class="rank-heat">94.2 热度</span>
+          </li>
+          <li class="rank-item">
+            <span class="rank-num">3</span>
+            <span><span class="rank-title">影视解说的授权合作新路径</span><br><span class="rank-sub">二创版权 / 合作模型 / 引用规范</span></span>
+            <span class="rank-heat">91.8 热度</span>
+          </li>
+          <li class="rank-item">
+            <span class="rank-num">4</span>
+            <span><span class="rank-title">街拍短视频的合规讨论持续升温</span><br><span class="rank-sub">肖像权 / 场景许可 / 配乐授权</span></span>
+            <span class="rank-heat">88.5 热度</span>
+          </li>
+          <li class="rank-item">
+            <span class="rank-num">5</span>
+            <span><span class="rank-title">冷启动更看互动质量的新趋势</span><br><span class="rank-sub">推荐机制 / 数据反馈 / 中小创作者</span></span>
+            <span class="rank-heat">85.1 热度</span>
+          </li>
+        </ol>
+      </div>
+      <aside class="panel" aria-label="视频头条编辑部提示">
+        <h3>编辑部：本期一句话判断</h3>
+        <p>热点会过期，方法不会。真正值得收藏的视频头条内容，通常是那些能解释“为什么今年这波内容能起来”的分析，而不是重复播放量的数字。</p>
+        <ul>
+          <li>短剧：从赌爆款转向控节奏，剧本评估前置。</li>
+          <li>直播：连麦不是万能解，问题清单需要提前写好。</li>
+          <li>二创：授权化之后，解说要从“讲故事”升级为“给观点”。</li>
+          <li>数据：互动质量指标被放大，别再用无效刷量换曝光。</li>
+        </ul>
+        <div class="panel-actions">
+          <button class="mini-btn" id="favBtn" type="button" aria-pressed="false">收藏本期头条</button>
+          <button class="mini-btn" id="copyBtn" type="button">复制页面链接</button>
+          <button class="mini-btn" id="shareBtn" type="button">分享给同事</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="insight">
+    <div class="container">
+      <div class="section-head">
+        <h2>深度观察</h2>
+        <p>视频头条坚持把热点拆成可复用的方法论。以下四篇观察分别从制作、传播、版权与运营四个角度切入，适合内容负责人和一线创作者对照阅读。</p>
+      </div>
+      <div class="article-grid">
+        <article class="article-block">
+          <h3>制作视角：竖屏的构图逻辑正在收窄</h3>
+          <p>竖屏画面里可用的横向空间有限，信息层级必须更狠。视频头条对比了近三个月的高完播作品，发现集中在“单主体+短字幕+一句钩子”的构图方式，观众在最初三秒就能确认这条内容与自己有关。</p>
+          <p>与此同时，过密的信息堆叠反而拉低了停留时长。编辑建议，把关键信息压缩到一行字幕以内，画面其余区域只承担情绪与场景说明，不要把竖屏当成横屏的精简版本。</p>
+          <div class="tags"><span class="tag">竖屏构图</span><span class="tag">完播率</span><span class="tag">信息层级</span></div>
+        </article>
+        <article class="article-block">
+          <h3>传播视角：话题资产比单条爆款更耐用</h3>
+          <p>单条视频的热度往往只有几天，但一个可反复讨论的话题能持续产出内容。视频头条梳理了多个账号的做法：把一次成功表达升级成系列选题，用固定开场、固定结构、固定结论位置，让观众形成识别习惯。</p>
+          <p>这种做法看起来保守，数据上却更稳。系列化之后，老观众的回访成本降低，新观众也能从任何一集进入。编辑部的评价是：把流量当结果，而不是当目标。</p>
+          <div class="tags"><span class="tag">系列化</span><span class="tag">选题资产</span><span class="tag">观众识别</span></div>
+        </article>
+        <article class="article-block">
+          <h3>版权视角：解说授权的三种常见模型</h3>
+          <p>影视解说的授权合作尚无统一模板，视频头条归纳出三类较为常见的路径：按项目一次性授权、按播放量阶梯结算、以及平台侧集中采购后开放给创作者。三者在成本与风险分配上差别明显。</p>
+          <p>对中小团队来说，最容易踩的坑是“口头许可”。编辑部提醒，无论采用哪种模型，都应保留授权范围、使用期限与修改权限的书面说明，这既是合规要求，也是后续商务谈判的依据。</p>
+          <div class="tags"><span class="tag">影视解说</span><span class="tag">授权模型</span><span class="tag">合规</span></div>
+        </article>
+        <article class="article-block">
+          <h3>运营视角：评论区是第二次创作现场</h3>
+          <p>评论区的价值被长期低估。视频头条在样本观察中发现，高互动作品的评论区往往被创作者当作“第二个脚本”，用置顶回复补充背景、纠正误解，甚至预告下一集。</p>
+          <p>有效的评论区运营不是为了凑数量，而是降低理解成本。把观众最常问的三句话整理成回复模板，对内容的长期表现通常比额外投放更有帮助。</p>
+          <div class="tags"><span class="tag">评论区运营</span><span class="tag">互动质量</span><span class="tag">理解成本</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="creator">
+    <div class="container">
+      <div class="section-head">
+        <h2>创作者连线</h2>
+        <p>视频头条持续与一线创作者保持交流，以下三位是本期参与话题讨论的创作者代表，他们分别来自短剧、知识直播与影视解说领域。</p>
+      </div>
+      <div class="author-grid">
+        <article class="author-card">
+          <img src="https://picsum.photos/seed/vtoutiao-creator1/200/200" alt="短剧导演林向北的肖像，背景为拍摄现场" loading="lazy" width="200" height="200">
+          <h3>林向北</h3>
+          <span class="role">短剧导演</span>
+          <p>专注竖屏叙事节奏，坚持单集只讲一个核心冲突，认为“节奏不是快，而是没有废镜头”。</p>
+          <button type="button" data-author="lin">查看作者信息</button>
+        </article>
+        <article class="author-card">
+          <img src="https://picsum.photos/seed/vtoutiao-creator2/200/200" alt="知识主播苏漫在直播间对谈的肖像" loading="lazy" width="200" height="200">
+          <h3>苏漫</h3>
+          <span class="role">知识直播主播</span>
+          <p>擅长双人连麦对谈，主张一场直播只解决一个问题，把准备问题清单当作最重要的开工动作。</p>
+          <button type="button" data-author="su">查看作者信息</button>
+        </article>
+        <article class="author-card">
+          <img src="https://picsum.photos/seed/vtoutiao-creator3/200/200" alt="影视解说创作者周行的肖像，背景为剪辑工作台" loading="lazy" width="200" height="200">
+          <h3>周行</h3>
+          <span class="role">影视解说创作者</span>
+          <p>从复述剧情转向观点表达，认为授权化之后，解说账号的竞争力在于“看完之后你多想了一步”。</p>
+          <button type="button" data-author="zhou">查看作者信息</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <h2>常见问题</h2>
+        <p>关于视频头条的更新节奏、内容来源与使用方式，这里集中回答读者最常提出的问题。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">视频头条的内容多久更新一次？</button>
+          <div class="faq-a"><p>热点速览栏目在每个工作日早间与晚间各更新一次，遇到重要行业事件会临时加更；今日头条榜固定每日更新两次，分别在中午前后与傍晚时段。编辑值守时段为早八点至晚八点，周末保持基础更新频率。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">榜单的热度值是怎么计算的？</button>
+          <div class="faq-a"><p>热度值综合考虑话题讨论量、内容新增速度、创作者参与广度以及读者在站内的收藏与转发行为。我们会对明显异常的刷量账号做降权处理，避免单一来源影响整体排名，因此热度值更适合横向比较，而不是当作绝对数字。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">普通读者可以投稿或提供线索吗？</button>
+          <div class="faq-a"><p>可以。视频头条设有读者线索通道，如果你掌握行业一手信息、发现值得报道的短视频现象，或者有质量较好的观察文章，都可以通过页面底部的联系方式提交。编辑部会在一周内完成初筛，并在采用后与作者确认署名方式。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">引用视频头条的内容需要授权吗？</button>
+          <div class="faq-a"><p>单条内容用于非商业性讨论时，可以注明来源与原文链接进行合理引用；整篇转载、汇编成册或用于商业培训材料，需要提前联系编辑部获得书面许可。我们鼓励传播，也希望通过清晰的规则保护作者与读者的共同利益。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="cta">
+        <h2>订阅视频头条日报</h2>
+        <p>每天一封邮件，只保留当天最值得知道的三到五条视频头条线索，附一句编辑部判断。适合内容负责人快速了解动态，也适合创作者在选题会前十分钟过一遍。</p>
+        <div class="row">
+          <button class="btn btn-primary" type="button" id="reportBtn">提交线索或反馈</button>
+          <a class="btn btn-ghost" href="#hot" style="border-color:rgba(255,255,255,.6)">返回今日热点</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>关于视频头条</h4>
+        <p>视频头条是一份面向内容行业的观察型日报，关注短视频热点、直播现场与影视话题，坚持事实优先、观点克制、方法可复用。我们相信好的行业内容不是热闹的搬运，而是能帮人做判断的整理。</p>
+      </div>
+      <div>
+        <h4>栏目导航</h4>
+        <ul>
+          <li><a href="#hot">热点速览</a></li>
+          <li><a href="#rank">今日头条榜</a></li>
+          <li><a href="#insight">深度观察</a></li>
+          <li><a href="#creator">创作者连线</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>读者服务</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#top">回到页面顶部</a></li>
+          <li><a href="#hot">今日更新列表</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系编辑部</h4>
+        <ul>
+          <li>线索邮箱：tips@video-toutiao.example</li>
+          <li>合作咨询：partner@video-toutiao.example</li>
+          <li>更新时区：北京时间（UTC+8）</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 视频头条 · 内容观察与资讯整理</span>
+      <span>本站为示例站点，内容用于展示页面结构与交互效果</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="authorModal" role="dialog" aria-modal="true" aria-labelledby="authorModalTitle">
+  <div class="modal">
+    <button class="close" type="button" id="modalClose" aria-label="关闭弹窗">×</button>
+    <div class="profile">
+      <img id="authorAvatar" src="https://picsum.photos/seed/vtoutiao-creator1/200/200" alt="创作者头像" width="64" height="64">
+      <div>
+        <h3 id="authorModalTitle">作者信息</h3>
+        <span id="authorRole" style="font-size:.85rem;color:#e8483f;font-weight:700"></span>
+      </div>
+    </div>
+    <p id="authorBio"></p>
+    <p id="authorNote" style="font-size:.85rem;color:#79879a;margin:0"></p>
+  </div>
+</div>
+
+<div class="modal-mask" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+  <div class="modal">
+    <button class="close" type="button" id="reportClose" aria-label="关闭弹窗">×</button>
+    <h3 id="reportTitle">线索与反馈</h3>
+    <p>告诉我们你发现的视频头条线索，或者对页面内容提出修改建议。编辑部会认真阅读每一条反馈。</p>
+    <label for="reportText" style="font-size:.85rem;color:#4a586b;font-weight:700">反馈内容</label>
+    <textarea id="reportText" rows="4" style="width:100%;margin:.4rem 0 .9rem;padding:.6rem;border:1px solid #dde5ef;border-radius:10px;font:inherit" placeholder="例如：某地短视频创作扶持政策的新进展……"></textarea>
+    <button class="btn btn-primary" type="button" id="reportSubmit" style="border:none">提交反馈</button>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"视频头条",
+  "alternateName":"视频头条资讯平台",
+  "url":"https://example.com/video-toutiao/",
+  "description":"视频头条是聚焦短视频热点、直播动态与影视资讯的视频头条聚合平台，每日更新热点榜单、主播故事和视频创作观察。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"视频头条编辑部",
+    "url":"https://example.com/video-toutiao/"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://example.com/video-toutiao/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  // 移动端导航折叠
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '关闭' : '菜单';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '菜单';
+    }
+  });
+
+  // 分类筛选
+  var chips = document.querySelectorAll('#filterBar .chip');
+  var cards = document.querySelectorAll('#newsGrid .card');
+  var filterNote = document.getElementById('filterNote');
+  function applyFilter(cat){
+    var shown = 0;
+    cards.forEach(function(card){
+      var match = (cat === 'all') || card.getAttribute('data-cat') === cat;
+      card.style.display = match ? '' : 'none';
+      if(match) shown++;
+    });
+    filterNote.textContent = '共展示 ' + shown + ' 条视频头条报道' + (cat === 'all' ? '' : '（分类：' + cat + '）');
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      applyFilter(chip.getAttribute('data-filter'));
+    });
+  });
+
+  // 搜索过滤
+  var searchInput = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
+  function doSearch(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    if(!q){
+      applyFilter('all');
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chips[0].classList.add('active');
+      toast('已显示全部视频头条内容');
+      return;
+    }
+    var shown = 0;
+    cards.forEach(function(card){
+      var text = card.textContent.toLowerCase();
+      var match = text.indexOf(q) !== -1;
+      card.style.display = match ? '' : 'none';
+      if(match) shown++;
+    });
+    filterNote.textContent = '搜索“' + searchInput.value.trim() + '”共找到 ' + shown + ' 条结果';
+    toast(shown ? '已筛选出 ' + shown + ' 条相关内容' : '未找到匹配内容，试试“短剧”“直播”');
+  }
+  searchBtn.addEventListener('click', doSearch);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); doSearch(); }
+  });
+
+  // 点赞
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var n = parseInt(btn.getAttribute('data-likes'), 10);
+      var liked = btn.classList.toggle('liked');
+      n = liked ? n + 1 : n - 1;
+      btn.setAttribute('data-likes', n);
+      span.textContent = n;
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      toast(liked ? '已点赞这条视频头条' : '已取消点赞');
+    });
+  });
+
+  // 收藏状态切换
+  var favBtn = document.getElementById('favBtn');
+  favBtn.addEventListener('click', function(){
+    var saved = favBtn.classList.toggle('saved');
+    favBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    favBtn.textContent = saved ? '已收藏本期头条' : '收藏本期头条';
+    toast(saved ? '已收藏，稍后可在个人列表查看' : '已取消收藏');
+  });
+
+  // 复制链接
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    function done(){ toast('页面链接已复制到剪贴板'); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){ fallbackCopy(url); });
+    } else {
+      fallbackCopy(url);
+    }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    toast('页面链接已复制到剪贴板');
+  }
+
+  // 分享提示
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.share){
+      navigator.share({title:'视频头条', text:'今日视频头条热点与榜单观察', url:url})
+        .then(function(){ toast('分享已发起'); })
+        .catch(function(){ toast('分享已取消'); });
+    } else {
+      toast('长按复制链接，即可分享给同事');
+    }
+  });
+
+  // FAQ 折叠
+  document.querySelectorAll('#faqList .faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  // 作者信息弹窗
+  var authors = {
+    lin:{name:'林向北', role:'短剧导演', bio:'拍过三十余部竖屏短剧，擅长在九十秒内完成一次完整的情绪转折。近期关注短剧出海过程中的文化表达差异。', note:'本期参与话题：短剧精品化的制作标准。', seed:'vtoutiao-creator1'},
+    su:{name:'苏漫', role:'知识直播主播', bio:'从事知识类直播四年，形成以问题清单驱动的对谈结构。她认为直播的难点不在开口，而在把观众的疑问排序。', note:'本期参与话题：连麦形式与中段流量。', seed:'vtoutiao-creator2'},
+    zhou:{name:'周行', role:'影视解说创作者', bio:'以观点型解说见长，主张在授权规范下把二次创作做成独立的评论产品，而不是剧情的压缩包。', note:'本期参与话题：影视解说授权合作路径。', seed:'vtoutiao-creator3'}
+  };
+  var authorModal = document.getElementById('authorModal');
+  document.querySelectorAll('[data-author]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = btn.getAttribute('data-author');
+      var a = authors[key];
+      if(!a) return;
+      document.getElementById('authorModalTitle').textContent = a.name;
+      document.getElementById('authorRole').textContent = a.role;
+      document.getElementById('authorBio').textContent = a.bio;
+      document.getElementById('authorNote').textContent = a.note;
+      var avatar = document.getElementById('authorAvatar');
+      avatar.src = 'https://picsum.photos/seed/' + a.seed + '/200/200';
+      avatar.alt = a.name + '的创作者头像';
+      authorModal.classList.add('open');
+    });
+  });
+  function closeModal(el){ el.classList.remove('open'); }
+  document.getElementById('modalClose').addEventListener('click', function(){ closeModal(authorModal); });
+  authorModal.addEventListener('click', function(e){ if(e.target === authorModal) closeModal(authorModal); });
+
+  // 反馈弹窗
+  var reportModal = document.getElementById('reportModal');
+  document.getElementById('reportBtn').addEventListener('click', function(){
+    reportModal.classList.add('open');
+    setTimeout(function(){ document.getElementById('reportText').focus(); }, 120);
+  });
+  document.getElementById('reportClose').addEventListener('click', function(){ closeModal(reportModal); });
+  reportModal.addEventListener('click', function(e){ if(e.target === reportModal) closeModal(reportModal); });
+  document.getElementById('reportSubmit').addEventListener('click', function(){
+    var val = document.getElementById('reportText').value.trim();
+    if(!val){ toast('请先填写反馈内容'); return; }
+    document.getElementById('reportText').value = '';
+    closeModal(reportModal);
+    toast('反馈已提交，感谢你为视频头条提供线索');
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      closeModal(authorModal);
+      closeModal(reportModal);
+    }
+  });
+
+  // 回到顶部
+  var toTop = document.querySelector('.to-top');
+  if(!toTop){
+    toTop = document.createElement('button');
+    toTop.className = 'to-top';
+    toTop.type = 'button';
+    toTop.setAttribute('aria-label', '回到顶部');
+    toTop.textContent = '↑';
+    document.body.appendChild(toTop);
+  }
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
